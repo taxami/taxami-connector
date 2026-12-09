@@ -1,0 +1,15 @@
+{
+  "name": "taxami",
+  "description": "Connettore TaxAmi per il fisco italiano: norme vigenti, prassi, giurisprudenza e calcolatori, in sola lettura.",
+  "owner": {
+    "name": "TaxAmi",
+    "url": "https://taxami.it"
+  },
+  "plugins": [
+    {
+      "name": "taxami-connector",
+      "source": "./",
+      "description": "Ricerca su norme, prassi e giurisprudenza tributaria e calcolatori fiscali di TaxAmi, in sola lettura, con una skill di metodo per rispondere ai quesiti."
+    }
+  ]
+}

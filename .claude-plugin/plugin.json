@@ -1,0 +1,20 @@
+{
+  "name": "taxami-connector",
+  "displayName": "TaxAmi - fisco italiano",
+  "version": "0.1.0",
+  "description": "Ricerca su norme, prassi e giurisprudenza tributaria e calcolatori fiscali di TaxAmi, in sola lettura, con una skill di metodo per rispondere ai quesiti.",
+  "author": {
+    "name": "TaxAmi",
+    "url": "https://taxami.it"
+  },
+  "homepage": "https://taxami.it/mcp",
+  "keywords": [
+    "fisco",
+    "tributario",
+    "mcp",
+    "taxami"
+  ],
+  "privacyPolicyUrl": "https://taxami.it/privacy",
+  "license": "MIT",
+  "repository": "https://github.com/taxami/taxami-connector"
+}

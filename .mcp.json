@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "taxami": {
+      "type": "http",
+      "url": "https://mcp.taxami.it/mcp"
+    }
+  }
+}

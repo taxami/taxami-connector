@@ -1,0 +1,11 @@
+# TaxAmi come server MCP remoto per Codex CLI.
+# Da incollare in ~/.codex/config.toml (oppure in .codex/config.toml di un progetto fidato).
+#
+# Formato letto il 09/12/2026 sulla documentazione ufficiale di Codex
+# (tabella [mcp_servers.<nome>], campo `url` per un server HTTP streamable).
+# Non provato su una installazione reale di Codex: DA VERIFICARE al primo uso.
+#
+# Nessun token: il server di TaxAmi e' anonimo (limiti per indirizzo IP).
+
+[mcp_servers.taxami]
+url = "https://mcp.taxami.it/mcp"
