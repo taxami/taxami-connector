@@ -1,6 +1,6 @@
 # TaxAmi Connector
 
-Pacchetto per usare gli strumenti fiscali di TaxAmi dentro gli assistenti AI che uno studio ha già: Claude Code / Cowork e Codex CLI. Non è un servizio nuovo: collega l'assistente al server MCP pubblico di TaxAmi (`https://mcp.taxami.it/mcp`) e aggiunge una skill di metodo per usarlo bene.
+Pacchetto per usare gli strumenti fiscali di TaxAmi dentro gli assistenti AI che uno studio ha già: Claude Code / Cowork, Antigravity e Codex CLI. Non è un servizio nuovo: collega l'assistente al server MCP pubblico di TaxAmi (`https://mcp.taxami.it/mcp`) e aggiunge una skill di metodo per usarlo bene.
 
 Pagina pubblica: https://taxami.it/mcp. Privacy: https://taxami.it/privacy. Licenza: MIT (vedi `LICENSE`).
 
@@ -30,7 +30,7 @@ Elenco degli strumenti esposti dal server, tenuto allineato al server da un cont
 | `cerca_prassi` | Circolari, risoluzioni, interpelli e provvedimenti di Agenzia Entrate, Dogane, Dipartimento Finanze, MEF e circolari/messaggi INPS | `query`, `tipo`, `ente`, `anno_min`, `limite` |
 | `cerca_giurisprudenza` | Pronunce delle Corti di Giustizia Tributaria e della Cassazione in materia tributaria | `query`, `materia`, `anno_min`, `limite` |
 | `calcola_forfettario` | Imponibile, contributi e imposta sostitutiva del regime forfettario, con soglia di ricavi | `ricavi`, `categoria`, `startup`, `gestione`, `aliquota_cassa`, `riduzione_35`, `iscritto_ante_1996` |
-| `calcola_acconti` | Acconti IRPEF/IRES/IRAP (metodo storico o previsionale), scadenze 2024-2026 e proroghe | `imposta_anno_precedente`, `riparto`, `anno`, `soggetto`, `proroga_isa_forfettari`, `differimento_30_giorni`, `metodo`, `imposta_prevista` |
+| `calcola_acconti` | Acconti IRPEF/IRES/IRAP (metodo storico o previsionale), scadenze 2024-2027 e proroghe | `imposta_anno_precedente`, `riparto`, `anno`, `soggetto`, `proroga_isa_forfettari`, `differimento_30_giorni`, `metodo`, `imposta_prevista` |
 | `calcola_sanzione_omesso_versamento` | Sanzione per omesso o tardivo versamento, riduzioni, ravvedimento operoso e interessi | `importo_non_versato`, `data_scadenza_versamento`, `data_versamento_tardivo`, `esito_controllo`, `data_elaborazione_comunicazione`, `ricezione`, `data_ricezione`, `data_trasmissione_intermediario`, `interessi`, `ravvedimento`, `termine_dichiarazione` |
 | `calcola_termine_processuale` | Scadenza del ricorso (60 giorni) o della costituzione in giudizio (30 giorni) con sospensione feriale | `tipo`, `data_evento`, `altre_sospensioni` |
 | `calcola_indici_crisi` | Segnali dell'art. 3 c. 4 CCII, patrimonio netto, DSCR e indici settoriali CNDCEC (riferimento non vincolante) | `settore`, `ricavi`, `patrimonioNetto`, `debitiTotali`, `attivoTotale`, `attivitaBreve`, `passivitaBreve`, `oneriFinanziari`, `cashFlowOperativo`, `debitiPrevidenzialiTributari`, `dscr`, `retribuzioniScaduteOltre30gg`, `monteSalariMensile`, `debitiFornitoriScaduti90gg`, `debitiFornitoriNonScaduti`, `esposizioniBancarieScadute60gg`, `totaleEsposizioniBancarie`, `segnalazioneCreditoriPubblici` |
@@ -73,6 +73,17 @@ Con il plugin la skill si chiama `/taxami-connector:metodo-quesito-fiscale` e vi
 ### Cowork
 
 Cowork legge i plugin con la stessa struttura. **Da verificare**: il percorso di caricamento di un plugin locale in Cowork (carica la cartella o una marketplace) non è stato verificato in questa ricognizione.
+
+### Antigravity
+
+La radice del pacchetto include il manifest nativo Antigravity (`plugin.json`, `mcp_config.json`, `assets/logo.png`) e condivide la stessa skill `skills/metodo-quesito-fiscale/SKILL.md`.
+
+Per installarlo globalmente per l'utente, clonare o copiare questa cartella in:
+
+- macOS / Linux: `~/.gemini/config/plugins/taxami/`
+- Windows: `%USERPROFILE%\.gemini\config\plugins\taxami\`
+
+In alternativa, per attivarlo solo su un progetto, copiarlo in `.agents/plugins/taxami/`. Antigravity scopre automaticamente il plugin (`TaxAmi - Fisco italiano`), espone il server MCP `taxami_mcp` con i 10 strumenti in sola lettura e carica la skill `metodo-quesito-fiscale`. Verificato su Antigravity Windows il 15/12/2026.
 
 ### Codex CLI
 

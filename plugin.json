@@ -1,0 +1,18 @@
+{
+  "name": "taxami",
+  "displayName": "TaxAmi - Fisco italiano",
+  "version": "0.1.0",
+  "description": "Ricerca su norme vigenti, prassi e giurisprudenza tributaria e calcolatori fiscali di TaxAmi in sola lettura, con skill di metodo per i quesiti fiscali.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "TaxAmi",
+    "url": "https://taxami.it"
+  },
+  "homepage": "https://taxami.it/mcp",
+  "repository": "https://github.com/taxami/taxami-connector",
+  "suggestedPrompts": [
+    "Leggimi l'articolo 15 del TUIR vigente e indicami fonte e data di aggiornamento",
+    "Quanto paga di imposta sostitutiva e contributi INPS un forfettario con 30.000 euro di ricavi nei servizi in Gestione Separata?",
+    "Entro quando va proposto il ricorso tributario per un atto notificato il 10 luglio 2026?"
+  ]
+}
