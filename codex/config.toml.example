@@ -3,7 +3,7 @@
 #
 # Formato letto il 09/12/2026 sulla documentazione ufficiale di Codex
 # (tabella [mcp_servers.<nome>], campo `url` per un server HTTP streamable).
-# Non provato su una installazione reale di Codex: DA VERIFICARE al primo uso.
+# Provato il 16/12/2026 con codex-cli 0.167.0-alpha.3.2 (Windows).
 #
 # Nessun token: il server di TaxAmi e' anonimo (limiti per indirizzo IP).
 

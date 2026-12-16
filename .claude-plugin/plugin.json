@@ -1,7 +1,7 @@
 {
   "name": "taxami-connector",
   "displayName": "TaxAmi - fisco italiano",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ricerca su norme, prassi e giurisprudenza tributaria e calcolatori fiscali di TaxAmi, in sola lettura, con una skill di metodo per rispondere ai quesiti.",
   "author": {
     "name": "TaxAmi",
