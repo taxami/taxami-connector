@@ -98,7 +98,7 @@ Per richiamare la skill a mano: `/metodo-quesito-fiscale`.
 
 ### Antigravity
 
-La radice del pacchetto include il manifest nativo Antigravity (`plugin.json`, `mcp_config.json`, `assets/logo.png`) e condivide la stessa skill `skills/metodo-quesito-fiscale/SKILL.md`.
+La radice del pacchetto include il manifest nativo Antigravity (`plugin.json`, `mcp_config.json`) e condivide la stessa skill `skills/metodo-quesito-fiscale/SKILL.md`.
 
 Per installarlo globalmente per l'utente, clonare o copiare questa cartella in:
 
@@ -116,7 +116,7 @@ codex plugin marketplace add taxami/taxami-connector
 codex plugin add taxami-connector@taxami
 ```
 
-Solo il server, senza la skill: aggiungere in `~/.codex/config.toml` il blocco di `codex/config.toml.example`:
+Solo il server, senza la skill: aggiungere in `~/.codex/config.toml` questo blocco:
 
 ```toml
 [mcp_servers.taxami]
