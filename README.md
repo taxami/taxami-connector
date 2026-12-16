@@ -1,10 +1,10 @@
 # TaxAmi Connector
 
-Pacchetto per usare gli strumenti fiscali di TaxAmi dentro gli assistenti AI che uno studio ha già: Claude Code / Cowork, Antigravity e Codex CLI. Non è un servizio nuovo: collega l'assistente al server MCP pubblico di TaxAmi (`https://mcp.taxami.it/mcp`) e aggiunge una skill di metodo per usarlo bene.
+Pacchetto per usare gli strumenti fiscali di TaxAmi dentro gli assistenti AI che uno studio ha già, a partire da Claude. Non è un servizio nuovo: collega l'assistente al server MCP pubblico di TaxAmi (https://mcp.taxami.it/mcp) e aggiunge una skill di metodo per usarlo bene.
 
 Pagina pubblica: https://taxami.it/mcp. Privacy: https://taxami.it/privacy. Assistenza e segnalazioni di sicurezza: info@taxami.it. Licenza: MIT (vedi `LICENSE`).
 
-**In English**: read-only Italian tax research (statutes in force, official guidance, tax case law) and deterministic tax calculators from TaxAmi, plus a method skill that makes the assistant cite its sources. The plugin contains no scripts, hooks or local servers: it connects only to `https://mcp.taxami.it/mcp`, with no login. See "Dati e privacy" for what is sent and where.
+**In English**: read-only Italian tax research (statutes in force, official guidance, tax case law) and deterministic tax calculators from TaxAmi, plus a method skill that makes the assistant cite its sources. The plugin runs no code on your computer: it connects only to the TaxAmi server at the address above, with no login. See "Dati e privacy" for what is sent and where.
 
 ## Esempi
 
@@ -31,14 +31,13 @@ Pagina pubblica: https://taxami.it/mcp. Privacy: https://taxami.it/privacy. Assi
 - **Che cosa riceve TaxAmi**: la frase di ricerca o i parametri del calcolo. Conviene non scrivere nomi o codici fiscali: serve il tema, non la persona.
 - **Dove passa**: per `cerca_norme`, `cerca_prassi` e `cerca_giurisprudenza` il testo della ricerca viene inviato, tramite OpenRouter (USA), a Microsoft Azure, che calcola il vettore di ricerca. Gli altri strumenti non inviano dati a terzi per la risposta.
 - **Che cosa non viene salvato**: il testo delle ricerche e i parametri dei calcoli non finiscono nei log di TaxAmi.
-- **Che cosa viene salvato**: per il limite giornaliero, un'impronta cifrata dell'indirizzo IP, per al massimo 24 ore, su Upstash (Unione europea). Per le statistiche, a ogni chiamata: nome dello strumento, esito, durata e tipo di assistente (per esempio `claude` o `codex`), senza indirizzo IP né identificativi della persona.
-- Informativa completa: https://taxami.it/privacy.
+- **Che cosa viene salvato**: per il limite giornaliero, un'impronta cifrata dell'indirizzo IP, per al massimo 24 ore, su Upstash (Unione europea). Per le statistiche, a ogni chiamata: nome dello strumento, esito, durata e tipo di assistente, senza indirizzo IP né identificativi della persona.
+- L'informativa completa è nella pagina Privacy indicata all'inizio.
 
 ## Strumenti
 
 Elenco degli strumenti esposti dal server, tenuto allineato al server da un controllo automatico.
 
-<!-- STRUMENTI:INIZIO -->
 | Strumento | Che cosa fa | Parametri |
 | --- | --- | --- |
 | `cerca_norme` | Ricerca semantica negli articoli di legge vigenti (Normattiva), nei principi ISA Italia, nei provvedimenti dell'Agenzia delle Entrate e nelle schede di TaxAmi; riconosce anche i riferimenti espliciti (es. «art. 2 DPR 633/1972») | `query`, `includi_non_vigenti`, `limite` |
@@ -51,77 +50,18 @@ Elenco degli strumenti esposti dal server, tenuto allineato al server da un cont
 | `calcola_termine_processuale` | Scadenza del ricorso (60 giorni) o della costituzione in giudizio (30 giorni) con sospensione feriale | `tipo`, `data_evento`, `altre_sospensioni` |
 | `calcola_indici_crisi` | Segnali dell'art. 3 c. 4 CCII, patrimonio netto, DSCR e indici settoriali CNDCEC (riferimento non vincolante) | `settore`, `ricavi`, `patrimonioNetto`, `debitiTotali`, `attivoTotale`, `attivitaBreve`, `passivitaBreve`, `oneriFinanziari`, `cashFlowOperativo`, `debitiPrevidenzialiTributari`, `dscr`, `retribuzioniScaduteOltre30gg`, `monteSalariMensile`, `debitiFornitoriScaduti90gg`, `debitiFornitoriNonScaduti`, `esposizioniBancarieScadute60gg`, `totaleEsposizioniBancarie`, `segnalazioneCreditoriPubblici` |
 | `scadenze_fiscali` | Scadenzario per regime (forfettario o ordinario) in un periodo, con slittamento al primo giorno lavorativo | `regime`, `dal`, `giorni`, `includi_altri_soggetti` |
-<!-- STRUMENTI:FINE -->
 
 ## Installazione
 
-Endpoint: `https://mcp.taxami.it/mcp`, trasporto HTTP streamable, nessun login e nessuna chiave.
+Il server si raggiunge via HTTP streamable, senza login e senza chiavi.
 
-### Claude Code
+In Claude (app per computer e Claude Code) il plugin si installa dalla directory dei plugin, oppure aggiungendo come marketplace il repository pubblico taxami/taxami-connector. Nell'app: **Plugin** → **Aggiungi** → **Aggiungi marketplace** (in inglese **Customize** → **Plugins** → **Add marketplace**).
 
-Installazione dal repository pubblico:
+Se dopo l'installazione il connettore non risulta collegato, aprire il plugin e collegare il server TaxAmi.
 
-```
-/plugin marketplace add taxami/taxami-connector
-/plugin install taxami-connector@taxami
-```
+La skill `metodo-quesito-fiscale` viene caricata da Claude quando il quesito è fiscale.
 
-In un passo solo:
-
-```
-/plugin install taxami-connector --marketplace taxami/taxami-connector
-```
-
-Per provarlo da una copia locale senza installarlo:
-
-```bash
-claude --plugin-dir ./taxami-connector
-```
-
-Solo il server, senza la skill, in un comando:
-
-```bash
-claude mcp add --transport http taxami https://mcp.taxami.it/mcp
-```
-
-Con il plugin la skill si chiama `/taxami-connector:metodo-quesito-fiscale` e viene caricata da Claude quando il quesito è fiscale.
-
-### Cowork
-
-Nell'app Claude per computer:
-
-1. Aprire **Plugin**, premere **Aggiungi** → **Aggiungi marketplace** e scrivere `taxami/taxami-connector` (app in inglese: **Customize** → **Plugins** → **Add marketplace**).
-2. Installare il plugin TaxAmi.
-3. Se il connettore non risulta collegato, aprire il plugin e collegare il server TaxAmi.
-
-Per richiamare la skill a mano: `/metodo-quesito-fiscale`.
-
-### Antigravity
-
-La radice del pacchetto include il manifest nativo Antigravity (`plugin.json`, `mcp_config.json`) e condivide la stessa skill `skills/metodo-quesito-fiscale/SKILL.md`.
-
-Per installarlo globalmente per l'utente, clonare o copiare questa cartella in:
-
-- macOS / Linux: `~/.gemini/config/plugins/taxami/`
-- Windows: `%USERPROFILE%\.gemini\config\plugins\taxami\`
-
-In alternativa, per attivarlo solo su un progetto, copiarlo in `.agents/plugins/taxami/`. Antigravity scopre automaticamente il plugin (`TaxAmi - Fisco italiano`), espone il server MCP `taxami_mcp` con i 10 strumenti in sola lettura e carica la skill `metodo-quesito-fiscale`.
-
-### Codex CLI
-
-Installazione del pacchetto completo, strumenti e skill:
-
-```bash
-codex plugin marketplace add taxami/taxami-connector
-codex plugin add taxami-connector@taxami
-```
-
-Solo il server, senza la skill: aggiungere in `~/.codex/config.toml` questo blocco:
-
-```toml
-[mcp_servers.taxami]
-url = "https://mcp.taxami.it/mcp"
-```
+Le istruzioni passo per passo, anche per ChatGPT e Codex, sono nella pagina pubblica indicata all'inizio.
 
 ## Limiti d'uso
 
